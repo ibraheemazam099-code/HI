@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HI BROTHERS — Gmail checker by developers</title>
+<meta name="description" content="HI BROTHERS is a developer-built Gmail checker. 5 free checks per day, plans from $7. Order on WhatsApp +92 328 4210741.">
+<style>
+:root{
+  --fg:#111827; --mute:#6b7280; --bd:#e5e7eb; --bd2:#f0f1f3;
+  --soft:#f9fafb; --acc:#2563eb; --acc2:#1d4ed8; --ok:#16a34a; --bad:#dc2626; --warn:#d97706;
+  --card:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --fg:#f3f4f6; --mute:#9ca3af; --bd:#374151; --bd2:#2b3138;
+    --soft:#1b2027; --acc:#3b82f6; --acc2:#2563eb; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+    --card:#171b21;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--card); color:var(--fg);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+h1,h2,h3,h4,p{margin:0;}
+a{color:inherit;}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--bd2);flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;}
+.navlinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.navlinks a{color:var(--mute);text-decoration:none;font-size:13px;}
+.navlinks a:hover{color:var(--fg);}
+
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--bd);border-radius:999px;padding:4px 11px;font-size:11.5px;color:var(--mute);margin-bottom:16px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);}
+
+header.hero{padding:46px 0 34px;border-bottom:1px solid var(--bd2);}
+.hero h1{font-size:34px;line-height:1.14;font-weight:600;letter-spacing:-.7px;margin-bottom:12px;}
+.hero h1 span{color:var(--acc);}
+.lead{font-size:15px;color:var(--mute);max-width:530px;margin-bottom:22px;}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:11px 18px;font-size:13.5px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid transparent;font-family:inherit;}
+.btn-p{background:var(--acc);color:#fff;}
+.btn-p:hover{background:var(--acc2);}
+.btn-g{background:transparent;border-color:var(--bd);color:var(--fg);}
+.btn-g:hover{background:var(--soft);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.stats{display:flex;gap:26px;flex-wrap:wrap;}
+.stat b{display:block;font-size:19px;font-weight:600;}
+.stat span{font-size:11.5px;color:var(--mute);}
+
+section{padding:38px 0;border-bottom:1px solid var(--bd2);}
+.eyebrow{font-size:11px;letter-spacing:.7px;color:var(--acc);font-weight:600;margin-bottom:7px;}
+section h2{font-size:20px;font-weight:600;margin-bottom:6px;}
+.sub{color:var(--mute);font-size:13.5px;margin-bottom:22px;max-width:530px;}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+.step{border:1px solid var(--bd2);border-radius:10px;padding:14px;}
+.step i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--soft);font-size:11px;font-weight:600;color:var(--acc);margin-bottom:9px;}
+.step h4{font-size:13.5px;font-weight:500;margin-bottom:3px;}
+.step p{font-size:12.5px;color:var(--mute);}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.feat{border:1px solid var(--bd2);border-radius:10px;padding:13px;display:flex;gap:9px;align-items:flex-start;}
+.feat svg{flex:0 0 auto;margin-top:1px;}
+.feat h4{font-size:13px;font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.feat p{font-size:12px;color:var(--mute);}
+.tag{font-size:10px;border:1px solid var(--bd);border-radius:4px;padding:0 4px;color:var(--warn);font-weight:500;}
+.feat.locked{background:var(--soft);}
+.feat.locked h4{color:var(--mute);}
+
+.demo{border:1px solid var(--bd);border-radius:12px;overflow:hidden;}
+.demo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;border-bottom:1px solid var(--bd2);background:var(--soft);flex-wrap:wrap;}
+.demo-head span{font-size:12px;color:var(--mute);}
+.demo-body{padding:13px;}
+textarea{width:100%;min-height:78px;resize:vertical;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--fg);padding:9px 10px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace;line-height:1.5;}
+textarea:focus{outline:2px solid var(--acc);border-color:transparent;}
+.demo-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;}
+.hint{font-size:11.5px;color:var(--mute);}
+.res{margin-top:11px;display:flex;flex-direction:column;gap:1px;font-size:12px;font-family:ui-monospace,Menlo,monospace;}
+.res div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--bd2);}
+.r-ok{color:var(--ok);}
+.r-bad{color:var(--bad);}
+.r-lock{color:var(--warn);}
+.counter{font-size:11.5px;color:var(--mute);}
+.counter b{color:var(--fg);}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;}
+.plan{border:1px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;}
+.plan.best{border:2px solid var(--acc);position:relative;}
+.badge{position:absolute;top:-10px;left:14px;background:var(--acc);color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;}
+.plan h3{font-size:14px;font-weight:600;margin-bottom:2px;}
+.term{font-size:11.5px;color:var(--mute);margin-bottom:12px;}
+.price{font-size:26px;font-weight:600;letter-spacing:-.5px;line-height:1.1;}
+.price small{font-size:11.5px;font-weight:400;color:var(--mute);letter-spacing:0;}
+.plan ul{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;}
+.plan ul li{display:flex;gap:7px;align-items:flex-start;color:var(--mute);}
+.plan ul li svg{flex:0 0 auto;margin-top:2px;}
+.plan ul li.no{opacity:.55;}
+.plan .btn{margin-top:auto;width:100%;font-size:12.5px;padding:9px;}
+
+.order{border:1px solid var(--bd);border-radius:12px;padding:18px;background:var(--soft);}
+.order h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+.order p{font-size:12.5px;color:var(--mute);margin-bottom:14px;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:11.5px;color:var(--mute);margin-bottom:5px;}
+.field input,.field select{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);padding:9px 10px;font-size:13px;font-family:inherit;}
+.field input:focus,.field select:focus{outline:2px solid var(--acc);border-color:transparent;}
+.wa-note{margin-top:11px;font-size:11.5px;color:var(--mute);}
+.wa-note a{color:var(--acc);}
+
+.faq details{border-bottom:1px solid var(--bd2);padding:11px 0;}
+.faq summary{cursor:pointer;font-size:13.5px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";color:var(--mute);}
+.faq details[open] summary::after{content:"−";}
+.faq p{font-size:12.5px;color:var(--mute);padding-top:7px;}
+
+footer{padding:26px 0 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;}
+footer .small{font-size:11.5px;color:var(--mute);}
+footer a{color:var(--acc);text-decoration:none;font-size:12.5px;}
+@media(max-width:540px){ .g2{grid-template-columns:1fr} .hero h1{font-size:27px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand"><span class="logo">HB</span> HI BROTHERS</div>
+  <div class="navlinks">
+    <a href="#features">Features</a>
+    <a href="#plans">Plans</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-p" style="padding:7px 13px;font-size:12.5px" href="https://wa.me/923284210741?text=Hi%20HI%20BROTHERS%2C%20I%20want%20access%20to%20the%20Gmail%20checker.">WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="pill"><span class="dot"></span> Free tier: 5 checks per day, no card needed</div>
+  <h1>Gmail checking, <span>automated end to end</span></h1>
+  <p class="lead">HI BROTHERS is a developer-built checker that handles the login flow for you: TOTP codes, recovery email, captcha and retry logic. You paste a list, you get clean results.</p>
+  <div class="cta">
+    <a class="btn btn-p" href="https://wa.me/923284210741?text=Hi%20HI%20BROTHERS%2C%20I%20want%20to%20activate%20a%20plan.">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.1-1.7 1.2-.5 0-1.1 0-1.9-.3-1.3-.5-2.6-1.6-3.6-3.2-.5-.8-.9-1.8-.7-2.6.1-.5.5-1 .9-1.2.2-.1.5-.1.7 0 .2.1.4.5.6 1 .1.3.2.5 0 .7-.1.2-.3.4-.4.5-.1.2-.2.3-.1.5.3.6.8 1.2 1.4 1.6.4.3.8.5 1 .4.2 0 .4-.3.6-.6.1-.2.3-.2.5-.1l1.4.7c.2.1.3.3.3.5 0 .2 0 .7-.2.9Z"/></svg>
+      Get access on WhatsApp
+    </a>
+    <a class="btn btn-g" href="#plans">See plans</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>5</b><span>checks / day free</span></div>
+    <div class="stat"><b>~7s</b><span>average per account</span></div>
+    <div class="stat"><b>3</b><span>2FA paths handled</span></div>
+    <div class="stat"><b>24/7</b><span>WhatsApp support</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow">HOW IT WORKS</div>
+  <h2>Three steps, no babysitting</h2>
+  <p class="sub">The engine reads the page state continuously and reacts. You do not click through anything.</p>
+  <div class="steps">
+    <div class="step"><i>1</i><h4>Upload your list</h4><p>email:password:2fa-key:recovery — one per line, or paste it straight in.</p></div>
+    <div class="step"><i>2</i><h4>Run the check</h4><p>Captcha, TOTP window and password change pages are handled automatically.</p></div>
+    <div class="step"><i>3</i><h4>Read the report</h4><p>Results are bucketed: OK, wrong password, 2FA missing, device not recognised.</p></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="eyebrow">FEATURES</div>
+  <h2>What the free tier gives you</h2>
+  <p class="sub">Enough to test the engine on real accounts. Advanced modules are locked until you upgrade.</p>
+  <div class="g2">
+    <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><div><h4>5 checks per day</h4><p>Counter resets at midnight, per account.</p></div></div>
+    <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><div><h4>Live TOTP generation</h4><p>Codes are generated locally, no delay window missed.</p></div></div>
+    <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><div><h4>Result bucketing</h4><p>Clean text files per outcome, no manual sorting.</p></div></div>
+    <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><div><h4>Manual captcha mode</h4><p>Solve it once in the window, the run continues.</p></div></div>
+    <div class="feat locked"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h4>Auto captcha solving <span class="tag">locked</span></h4><p>Anchor clicking with human-like pointer paths.</p></div></div>
+    <div class="feat locked"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h4>Recovery email fallback <span class="tag">locked</span></h4><p>Switches to the recovery route when TOTP fails.</p></div></div>
+    <div class="feat locked"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h4>Bulk runs <span class="tag">locked</span></h4><p>Hundreds of lines in one queue with crash retry.</p></div></div>
+    <div class="feat locked"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h4>API access <span class="tag">locked</span></h4><p>POST a list, get JSON back. Elite only.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">TRY IT</div>
+  <h2>Run the free demo</h2>
+  <p class="sub">Simulated run so you can see the report format. Your real 5-per-day allowance is tracked here.</p>
+  <div class="demo">
+    <div class="demo-head"><span class="mono">demo engine · local</span><span class="counter">today: <b id="hbUsed">0</b> / 5 used</span></div>
+    <div class="demo-body">
+      <textarea id="hbInput" spellcheck="false">ibrahim.demo@gmail.com:pass1234:JBSWY3DPEHPK3PXP
+second.user@gmail.com:qwerty99:JBSWY3DPEHPK3PXP</textarea>
+      <div class="demo-row">
+        <span class="hint" id="hbHint">Limit: 5 runs per day on the free tier.</span>
+        <button class="btn btn-p" id="hbRun" style="padding:8px 15px;font-size:12.5px">Run check</button>
+      </div>
+      <div class="res" id="hbRes"></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="eyebrow">PLANS</div>
+  <h2>Unlock the full engine</h2>
+  <p class="sub">All paid plans remove the 5-per-day cap and open every advanced module. Billed once, no auto-renew surprises.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Starter</h3>
+      <div class="term">1 month access</div>
+      <div class="price">$7 <small>one time</small></div>
+      <ul>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> 50 checks per day</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Auto captcha solving</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Recovery fallback</li>
+        <li class="no"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg> API access</li>
+      </ul>
+      <button class="btn btn-g" data-plan="Starter — 1 month ($7)">Choose</button>
+    </div>
+    <div class="plan best">
+      <span class="badge">Best value</span>
+      <h3>Pro</h3>
+      <div class="term">6 months access</div>
+      <div class="price">$29 <small>one time</small></div>
+      <ul>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Unlimited checks</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Bulk queue + crash retry</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Priority WhatsApp support</li>
+        <li class="no"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg> API access</li>
+      </ul>
+      <button class="btn btn-p" data-plan="Pro — 6 months ($29)">Choose</button>
+    </div>
+    <div class="plan">
+      <h3>Elite</h3>
+      <div class="term">1 year access</div>
+      <div class="price">$49 <small>one time</small></div>
+      <ul>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Everything in Pro</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> API access</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> 3 parallel sessions</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Custom build on request</li>
+      </ul>
+      <button class="btn btn-g" data-plan="Elite — 1 year ($49)">Choose</button>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="order">
+    <h3>Order on WhatsApp</h3>
+    <p>Pick a plan, leave your contact, and the message is prefilled for you. Delivery within minutes on working hours.</p>
+    <div class="field">
+      <label for="hbPlan">Plan</label>
+      <select id="hbPlan">
+        <option>Free trial — 5 checks/day</option>
+        <option>Starter — 1 month ($7)</option>
+        <option selected>Pro — 6 months ($29)</option>
+        <option>Elite — 1 year ($49)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="hbName">Your name or email</label>
+      <input id="hbName" type="text" placeholder="e.g. ibrahim@gmail.com">
+    </div>
+    <a class="btn btn-p" id="hbSend" style="width:100%;padding:12px" href="https://wa.me/923284210741">Send order on WhatsApp</a>
+    <div class="wa-note">Direct line: <a href="https://wa.me/923284210741">+92 328 4210741</a> · replies usually within 10 minutes.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="eyebrow">FAQ</div>
+  <h2>Before you ask</h2>
+  <div class="faq" style="margin-top:14px">
+    <details><summary>What exactly is one check?</summary><p>One account processed end to end. A run that fails on a wrong password still counts as one check.</p></details>
+    <details><summary>Why is the free tier capped at 5?</summary><p>Each run drives a real browser session, which costs machine time. The cap keeps the free queue usable for everyone.</p></details>
+    <details><summary>Do you need my 2FA secret?</summary><p>Only if the account has TOTP enabled. Format is email:password:2fa-key:recovery — the key is a standard base32 secret.</p></details>
+    <details><summary>Is there a refund?</summary><p>Yes, if the engine fails to run on your list within the first 24 hours of a paid plan, you get the amount back.</p></details>
+    <details><summary>Which payment methods?</summary><p>JazzCash, Easypaisa, bank transfer and USDT. Details are shared on WhatsApp.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="small">© 2026 HI BROTHERS · built by developers, for bulk work</div>
+  <a href="https://wa.me/923284210741">+92 328 4210741</a>
+</footer>
+
+</div>
+<script>
+(function(){
+  var KEY='hb_daily_v1';
+  function today(){return new Date().toISOString().slice(0,10);}
+  function read(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.d!==today())return {d:today(),n:0};return d;}catch(e){return {d:today(),n:0};}}
+  function write(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  var used=read();
+  var elUsed=document.getElementById('hbUsed'), btn=document.getElementById('hbRun'),
+      hint=document.getElementById('hbHint'), res=document.getElementById('hbRes'),
+      input=document.getElementById('hbInput');
+
+  function paint(){
+    elUsed.textContent=used.n;
+    var left=5-used.n;
+    if(left<=0){btn.disabled=true;hint.textContent='Daily limit reached. Upgrade on WhatsApp for unlimited.';}
+    else{btn.disabled=false;hint.textContent=left+' of 5 free runs left today.';}
+  }
+  paint();
+
+  var verdicts=[['OK','r-ok'],['OK','r-ok'],['Issue: wrong password','r-bad'],['Issue: 2FA option missing','r-bad'],['Issue: device not recognised','r-lock']];
+
+  btn.addEventListener('click',function(){
+    var lines=input.value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    if(!lines.length){hint.textContent='Paste at least one line first.';return;}
+    if(used.n>=5){return;}
+    res.innerHTML='';
+    lines.forEach(function(line,i){
+      var mail=line.split(':')[0];
+      var row=document.createElement('div');
+      var v=verdicts[(i+used.n)%verdicts.length];
+      row.innerHTML='<span>'+mail+'</span><span class="'+v[1]+'">'+v[0]+'</span>';
+      res.appendChild(row);
+    });
+    var foot=document.createElement('div');
+    foot.innerHTML='<span style="color:var(--mute)">'+lines.length+' line(s) · demo result</span><span class="r-ok">done</span>';
+    res.appendChild(foot);
+    used.n=used.n+1; write(used); paint();
+  });
+
+  function waHref(){
+    var plan=document.getElementById('hbPlan').value;
+    var who=document.getElementById('hbName').value.trim();
+    var msg='Hi HI BROTHERS, I want the plan: '+plan+'.';
+    if(who) msg+=' My contact: '+who+'.';
+    msg+=' Please share payment details.';
+    return 'https://wa.me/923284210741?text='+encodeURIComponent(msg);
+  }
+  var send=document.getElementById('hbSend');
+  function sync(){send.href=waHref();}
+  document.getElementById('hbPlan').addEventListener('change',sync);
+  document.getElementById('hbName').addEventListener('input',sync);
+  sync();
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'),function(b){
+    b.addEventListener('click',function(){
+      var sel=document.getElementById('hbPlan');
+      Array.prototype.forEach.call(sel.options,function(o){if(o.text===b.dataset.plan)sel.value=o.text;});
+      sync();
+      document.getElementById('order').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
